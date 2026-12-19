@@ -57,7 +57,7 @@ Three people rated each pair. After collapsing preference strength, 99 pairs had
 
 ## Run your own study
 
-The dataset is currently private. You can reproduce the published scores using the records in this repository. Training and live judge inference on the benchmark require dataset access.
+Use the records in this repository to reproduce the published scores. To train DashJudge or evaluate new dashboards, download the [public DashArena dataset](https://huggingface.co/datasets/xiaotongwang/DashArena).
 
 For dashboard generation and replay, install `pip install openai pandas jsonschema pillow playwright` and run `python -m playwright install chromium`. Start with [generate_candidate](dasharena/model_generation.py), [execute_trajectory](dasharena/trajectory_executor.py) and the [comparison prompt](dasharena/judge_prompt.py).
 

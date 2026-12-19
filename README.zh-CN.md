@@ -57,7 +57,7 @@ python verify.py
 
 ## 开展自己的实验
 
-数据集目前为私有。使用本仓库的评测记录即可复算论文分数。训练模型或在基准数据上重新运行评判需要数据集访问权限。
+使用本仓库的评测记录即可复算论文分数。训练 DashJudge 或评测新仪表盘时，可直接下载[公开的 DashArena 数据集](https://huggingface.co/datasets/xiaotongwang/DashArena)。
 
 生成和回放仪表盘需要先运行 `pip install openai pandas jsonschema pillow playwright` 和 `python -m playwright install chromium`。建议从[生成作品](dasharena/model_generation.py)、[回放操作](dasharena/trajectory_executor.py)和[构造评判提示](dasharena/judge_prompt.py)三个入口读起。
 

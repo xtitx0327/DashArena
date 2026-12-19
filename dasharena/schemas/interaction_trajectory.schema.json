@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dasharena.local/schemas/interaction_trajectory.schema.json",
+  "title": "DashArena Interaction Trajectory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["steps"],
+  "properties": {
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "target", "value", "intent", "expected_change"],
+            "properties": {
+              "type": {"const": "control.set"},
+              "target": {"type": "string"},
+              "value": {"type": ["string", "number", "boolean"]},
+              "intent": {"type": "string"},
+              "expected_change": {"type": "string"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "target", "intent", "expected_change"],
+            "properties": {
+              "type": {"const": "control.click"},
+              "target": {"type": "string", "description": "Bare data-test-id of the clickable control."},
+              "is_switch_tab": {"type": "boolean", "description": "True only when the click switches to a different page, tab, or major view and should produce an additional page screenshot."},
+              "intent": {"type": "string"},
+              "expected_change": {"type": "string"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "target", "intent", "expected_change"],
+            "properties": {
+              "type": {"const": "dom.click"},
+              "target": {"type": "string", "description": "Bare data-test-id of the clickable DOM element."},
+              "is_switch_tab": {"type": "boolean", "description": "True only when the click switches to a different page, tab, or major view and should produce an additional page screenshot."},
+              "intent": {"type": "string"},
+              "expected_change": {"type": "string"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "target", "value", "intent", "expected_change"],
+            "properties": {
+              "type": {"const": "control.type"},
+              "target": {"type": "string"},
+              "value": {"type": ["string", "number"]},
+              "intent": {"type": "string"},
+              "expected_change": {"type": "string"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "target", "intent", "expected_change"],
+            "properties": {
+              "type": {"const": "chart.click"},
+              "target": {"type": "string"},
+              "datum": {
+                "type": "object",
+                "additionalProperties": {"type": ["string", "number", "boolean"]}
+              },
+              "intent": {"type": "string"},
+              "expected_change": {"type": "string"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "target", "intent", "expected_change"],
+            "properties": {
+              "type": {"const": "chart.brush"},
+              "target": {"type": "string"},
+              "datum": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    {"type": ["string", "number", "boolean"]},
+                    {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {"type": ["number", "string"]}
+                    }
+                  ]
+                }
+              },
+              "intent": {"type": "string"},
+              "expected_change": {"type": "string"}
+            }
+          }
+        ]
+      }
+    }
+  }
+}
